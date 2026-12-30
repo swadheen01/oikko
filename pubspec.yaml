@@ -53,6 +53,8 @@ dependencies:
   printing: ^5.13.4
   path_provider: ^2.1.5
   connectivity_plus: ^6.1.0
+  # Remembers when this device last sent the Supabase keep-alive ping.
+  shared_preferences: ^2.3.0
 
   cupertino_icons: ^1.0.8
 

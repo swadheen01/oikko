@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -8,6 +9,7 @@ import 'core/theme/app_text_styles.dart';
 import 'core/theme/theme_service.dart';
 import 'core/constants/app_strings.dart';
 import 'core/constants/supabase_config.dart';
+import 'core/services/supabase_keep_alive_service.dart';
 import 'core/utils/app_snackbar.dart';
 import 'features/auth/auth_wrapper.dart';
 import 'features/auth/screens/splash_screen.dart';
@@ -20,6 +22,8 @@ Future<void> main() async {
   // Used only for Storage (profile photos) — see supabase_config.dart.
   await Supabase.initialize(url: SupabaseConfig.url, publishableKey: SupabaseConfig.anonKey);
   runApp(const OikkoApp());
+  // Not awaited, so it can never delay or block startup.
+  unawaited(SupabaseKeepAliveService.pingIfDue());
 }
 
 class OikkoApp extends StatelessWidget {
